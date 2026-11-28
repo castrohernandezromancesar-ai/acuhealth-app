@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AcuHealth">
+<meta name="theme-color" content="#0E8C87">
+<title>AcuHealth - Historias clínicas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barra">
+  <div class="barra-izq">
+    <button id="btnVolver" class="btn-texto oculto" type="button">&lsaquo; Pacientes</button>
+    <h1 id="titulo">AcuHealth</h1>
+  </div>
+  <div class="barra-der" id="accionesEditor" hidden>
+    <span id="estadoGuardado" class="estado"></span>
+    <button id="btnGuardar" class="btn" type="button">Guardar</button>
+    <button id="btnPDF" class="btn btn-primario" type="button">Guardar y PDF</button>
+  </div>
+</header>
+
+<main>
+  <section id="vistaLista">
+    <div class="selector-formato" role="tablist" id="selectorFormato"></div>
+    <div class="fila-acciones">
+      <input id="buscar" type="search" placeholder="Buscar por nombre o expediente" autocomplete="off">
+      <button id="btnNuevo" class="btn btn-primario" type="button">+ Nuevo paciente</button>
+    </div>
+    <ul id="listaPacientes" class="lista"></ul>
+    <p id="listaVacia" class="vacio" hidden>No hay pacientes registrados en este formato.</p>
+    <details class="respaldo">
+      <summary>Respaldo de datos</summary>
+      <p>Los pacientes se guardan solo en este equipo. Haga un respaldo con frecuencia y guárdelo en Archivos, iCloud o correo.</p>
+      <p id="infoRespaldo" class="muted"></p>
+      <div class="fila-botones">
+        <button id="btnRespaldo" class="btn" type="button">Crear respaldo (.json)</button>
+        <label class="btn">Restaurar respaldo<input id="archivoRestaurar" type="file" accept=".json,application/json" hidden></label>
+        <button id="btnCSV" class="btn" type="button">Exportar a Excel (.csv)</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="vistaEditor" hidden>
+    <nav id="pestanas" class="pestanas"></nav>
+    <form id="formulario" autocomplete="off" onsubmit="return false"></form>
+    <div class="pie-editor">
+      <button id="btnEliminar" class="btn btn-peligro" type="button">Eliminar paciente</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlgArchivo">
+  <h2 id="dlgTitulo">Archivo listo</h2>
+  <p id="dlgTexto"></p>
+  <div class="fila-botones">
+    <button id="dlgCompartir" class="btn btn-primario" type="button">Compartir / Guardar en Archivos</button>
+    <a id="dlgAbrir" class="btn" target="_blank" rel="noopener">Abrir</a>
+    <button id="dlgCerrar" class="btn" type="button">Cerrar</button>
+  </div>
+</dialog>
+
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="data/formatos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
